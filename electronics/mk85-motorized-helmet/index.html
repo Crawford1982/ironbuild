@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-QCY44TYZC6"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-QCY44TYZC6');
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MK85 Motorized Helmet Arduino Code and Wiring | IronBuilds</title>
+  <meta name="description" content="Copy-paste Arduino Nano Every code and no-dimmer wiring guide for a motorized Iron Man MK85 helmet with two servos, LED eyes, trigger button, and battery power.">
+  <meta property="og:title" content="MK85 Motorized Helmet Arduino Code and Wiring">
+  <meta property="og:description" content="No-dimmer Arduino wiring guide for an Iron Man MK85 helmet: D9 head servo, D10 face servo, D6 eyes, D2 trigger, VIN/GND battery power.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://ironbuilds.co.uk/electronics/mk85-motorized-helmet/">
+  <meta property="og:image" content="https://ironbuilds.co.uk/images/mk85-no-dimmer-wiring.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://ironbuilds.co.uk/electronics/mk85-motorized-helmet/">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg:#0a0a12; --bg2:#10101c; --bg3:#16162a; --border:#1e1e38;
+      --red:#c0392b; --red-bright:#e74c3c; --gold:#c9a227; --gold-light:#f0c040;
+      --text:#dde0f0; --muted:#7070a0; --green:#2ecc71; --blue:#5dade2;
+    }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; font-size: 16px; line-height: 1.7; }
+    h1,h2,h3,h4 { font-family: 'Rajdhani', sans-serif; letter-spacing: 0.03em; }
+    a { color: var(--gold); text-decoration: none; }
+    a:hover { color: var(--gold-light); }
+
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(10,10,18,0.95); backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 2rem; display: flex; align-items: center; justify-content: space-between; height: 60px;
+    }
+    .nav-logo { font-family: 'Rajdhani', sans-serif; font-size: 1.5rem; font-weight: 700; color: var(--gold-light); letter-spacing: 0.08em; }
+    .nav-logo span { color: var(--red-bright); }
+    .nav-links { display: flex; gap: 2rem; }
+    .nav-links a { color: var(--muted); font-size: 0.9rem; font-weight: 500; transition: color 0.2s; }
+    .nav-links a:hover, .nav-links a.active { color: var(--text); }
+
+    .page-header {
+      padding: 3.5rem 2rem 3rem;
+      background: radial-gradient(ellipse 70% 50% at 50% 0%, rgba(192,57,43,0.12) 0%, transparent 70%);
+      border-bottom: 1px solid var(--border);
+    }
+    .container { max-width: 1100px; margin: 0 auto; }
+    .breadcrumb { font-size: 0.8rem; color: var(--muted); margin-bottom: 1rem; }
+    .breadcrumb a { color: var(--muted); }
+    .breadcrumb a:hover { color: var(--text); }
+    .breadcrumb span { margin: 0 0.4rem; }
+    .section-label { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: var(--red-bright); margin-bottom: 0.5rem; }
+    .page-header h1 { font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 700; color: #fff; line-height: 1.12; margin-bottom: 0.75rem; }
+    .page-header h1 em { font-style: normal; color: var(--gold-light); }
+    .page-header .lead { font-size: 1.05rem; color: var(--muted); max-width: 760px; }
+
+    section { padding: 4rem 2rem; }
+    .section-title { font-size: clamp(1.6rem, 3.5vw, 2.4rem); font-weight: 700; color: #fff; margin-bottom: 0.75rem; }
+    .section-sub { font-size: 1rem; color: var(--muted); max-width: 760px; margin-bottom: 2rem; }
+    .divider { border: none; border-top: 1px solid var(--border); margin: 0; }
+
+    .quick-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; margin-top: 2rem; }
+    .quick-card { background: var(--bg2); border: 1px solid var(--border); border-radius: 6px; padding: 1.25rem 1.5rem; }
+    .quick-card .k { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.3rem; }
+    .quick-card .v { font-family: 'Rajdhani', sans-serif; font-size: 1.45rem; font-weight: 700; color: var(--gold-light); line-height: 1.2; }
+    .quick-card .n { font-size: 0.82rem; color: var(--muted); margin-top: 0.3rem; }
+
+    .layout { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 2rem; align-items: start; }
+    .side-nav { position: sticky; top: 84px; background: var(--bg2); border: 1px solid var(--border); border-radius: 6px; padding: 1.25rem; }
+    .side-nav h3 { font-size: 1rem; color: #fff; margin-bottom: 0.75rem; }
+    .side-nav a { display: block; color: var(--muted); font-size: 0.88rem; padding: 0.4rem 0; border-bottom: 1px solid var(--border); }
+    .side-nav a:last-child { border-bottom: none; }
+    .side-nav a:hover { color: var(--gold-light); }
+
+    .prose { max-width: 760px; }
+    .prose p { color: var(--muted); font-size: 0.97rem; margin-bottom: 1.2rem; line-height: 1.8; }
+    .prose h3 { font-size: 1.25rem; color: #fff; margin: 2rem 0 0.6rem; }
+    .prose ul { list-style: none; padding: 0; margin: 1rem 0 1.5rem; }
+    .prose li { color: var(--muted); border-bottom: 1px solid var(--border); padding: 0.55rem 0 0.55rem 1.2rem; position: relative; }
+    .prose li::before { content: '>'; position: absolute; left: 0; color: var(--red-bright); font-weight: 700; }
+
+    .parts-table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; background: var(--bg2); border: 1px solid var(--border); border-radius: 6px; overflow: hidden; display: table; }
+    .parts-table th { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); text-align: left; padding: 0.75rem 1rem; border-bottom: 1px solid var(--border); background: rgba(255,255,255,0.02); }
+    .parts-table td { font-size: 0.9rem; color: var(--text); padding: 0.8rem 1rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+    .parts-table tr:last-child td { border-bottom: none; }
+    .parts-table td.note { color: var(--muted); }
+
+    .wiring-image { background: #fff; border: 1px solid var(--border); border-radius: 6px; padding: 0.75rem; margin: 1.5rem 0 0.75rem; }
+    .wiring-image img { display: block; width: 100%; height: auto; border-radius: 4px; }
+    .download-row { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 1rem 0 2rem; }
+    .btn {
+      display: inline-block; padding: 0.7rem 1.2rem; border-radius: 3px; font-weight: 600; font-size: 0.9rem;
+      border: 1px solid var(--gold); color: var(--gold); background: transparent; cursor: pointer;
+    }
+    .btn:hover { color: var(--gold-light); background: rgba(201,162,39,0.08); }
+
+    .wiring-block { background: var(--bg2); border: 1px solid var(--border); border-radius: 6px; padding: 1.5rem 2rem; margin: 1.5rem 0; }
+    .wiring-block h3 { font-size: 1.1rem; color: var(--gold-light); margin-bottom: 1rem; text-transform: uppercase; letter-spacing: 0.08em; }
+    .wire-row { display: grid; grid-template-columns: minmax(130px, 220px) auto 1fr; gap: 1rem; align-items: center; padding: 0.65rem 0; border-bottom: 1px solid var(--border); font-size: 0.9rem; }
+    .wire-row:last-child { border-bottom: none; }
+    .wire-from { color: var(--text); font-weight: 600; }
+    .wire-arrow { color: var(--red-bright); font-weight: 700; }
+    .wire-to { color: var(--muted); }
+
+    .callout { background: rgba(192,57,43,0.08); border: 1px solid rgba(192,57,43,0.25); border-left: 3px solid var(--red); border-radius: 4px; padding: 1.25rem 1.5rem; margin: 1.5rem 0; }
+    .callout p { font-size: 0.92rem; color: var(--text); margin: 0; line-height: 1.7; }
+    .tip-box { background: rgba(201,162,39,0.07); border: 1px solid rgba(201,162,39,0.2); border-left: 3px solid var(--gold); border-radius: 4px; padding: 1.25rem 1.5rem; margin: 1.5rem 0; }
+    .tip-box p { font-size: 0.92rem; color: var(--text); margin: 0; line-height: 1.7; }
+
+    .code-shell { background: var(--bg3); border: 1px solid var(--border); border-radius: 6px; overflow: hidden; margin: 1.5rem 0; }
+    .code-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.8rem 1rem; border-bottom: 1px solid var(--border); background: rgba(255,255,255,0.03); }
+    .code-head span { color: var(--muted); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+    .copy-btn { border: 1px solid var(--border); color: var(--text); background: var(--bg2); border-radius: 3px; padding: 0.45rem 0.75rem; font: 700 0.78rem 'Inter', sans-serif; cursor: pointer; }
+    .copy-btn:hover { border-color: var(--gold); color: var(--gold-light); }
+    pre { overflow-x: auto; padding: 1.25rem; }
+    code { font-family: Consolas, 'Courier New', monospace; font-size: 0.86rem; line-height: 1.55; color: var(--text); }
+
+    .steps { counter-reset: step; list-style: none; padding: 0; margin: 1.5rem 0; }
+    .steps li { counter-increment: step; display: grid; grid-template-columns: 42px 1fr; gap: 1rem; padding: 1.2rem 0; border-bottom: 1px solid var(--border); }
+    .steps li:last-child { border-bottom: none; }
+    .steps li::before { content: counter(step); width: 34px; height: 34px; border-radius: 50%; background: rgba(192,57,43,0.15); border: 1px solid rgba(192,57,43,0.4); display: flex; align-items: center; justify-content: center; font-family: 'Rajdhani', sans-serif; font-weight: 700; color: var(--red-bright); }
+    .steps h3 { font-size: 1.05rem; color: #fff; margin-bottom: 0.25rem; }
+    .steps p { color: var(--muted); font-size: 0.92rem; margin: 0; }
+
+    footer { background: var(--bg2); border-top: 1px solid var(--border); padding: 3rem 2rem 2rem; }
+    .footer-inner { max-width: 1100px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 2rem; justify-content: space-between; align-items: start; }
+    .footer-brand .nav-logo { font-size: 1.3rem; display: block; margin-bottom: 0.5rem; }
+    .footer-brand p { font-size: 0.85rem; color: var(--muted); max-width: 280px; }
+    .footer-links h4 { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.75rem; }
+    .footer-links a { display: block; font-size: 0.88rem; color: var(--muted); margin-bottom: 0.4rem; }
+    .footer-links a:hover { color: var(--text); }
+    .footer-bottom { max-width: 1100px; margin: 2rem auto 0; padding-top: 1.5rem; border-top: 1px solid var(--border); font-size: 0.78rem; color: var(--muted); }
+
+    @media(max-width:900px) {
+      .layout { grid-template-columns: 1fr; }
+      .side-nav { position: static; }
+    }
+    @media(max-width:650px) {
+      .nav-links { display: none; }
+      .wire-row { grid-template-columns: 1fr; gap: 0.25rem; }
+      .wire-arrow { display: none; }
+      .parts-table { display: block; overflow-x: auto; }
+    }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "name": "MK85 Motorized Helmet Arduino Code and Wiring",
+    "description": "No-dimmer Arduino Nano Every setup for an Iron Man MK85 helmet with two servos, LED eyes, a trigger button, and battery power.",
+    "supply": [
+      { "@type": "HowToSupply", "name": "Arduino Nano Every or compatible Nano board" },
+      { "@type": "HowToSupply", "name": "Two MG90S style metal gear servos" },
+      { "@type": "HowToSupply", "name": "LED eye panels or simple LEDs with resistors" },
+      { "@type": "HowToSupply", "name": "4x AA or AAA battery holder" },
+      { "@type": "HowToSupply", "name": "Momentary pushbutton" }
+    ],
+    "step": [
+      { "@type": "HowToStep", "name": "Wire the servos", "text": "Connect the head servo signal to D9 and the face servo signal to D10. Power servo red wires from the battery positive rail and servo ground wires from common ground." },
+      { "@type": "HowToStep", "name": "Wire the eyes", "text": "Connect the eye LED control or positive lead to D6 and the eye ground to common ground." },
+      { "@type": "HowToStep", "name": "Wire the trigger", "text": "Connect the momentary button between D2 and GND. The code uses INPUT_PULLUP, so no extra resistor is needed." },
+      { "@type": "HowToStep", "name": "Upload the sketch", "text": "Select Arduino Nano Every in the Arduino IDE, paste the sketch, and upload." }
+    ]
+  }
+  </script>
+</head>
+
+<body>
+  <nav>
+    <a href="/" class="nav-logo">IRON<span>BUILDS</span></a>
+    <div class="nav-links">
+      <a href="/">Home</a>
+      <a href="/helmet/">Helmet</a>
+      <a href="/electronics/" class="active">Electronics</a>
+      <a href="/build-log/">Build Log</a>
+      <a href="https://www.youtube.com/@EngineeringChaosDIY" target="_blank" rel="noopener">YouTube</a>
+    </div>
+  </nav>
+
+  <div class="page-header">
+    <div class="container">
+      <div class="breadcrumb"><a href="/">IronBuilds</a><span>></span><a href="/electronics/">Electronics</a><span>></span> MK85 Motorized Helmet</div>
+      <div class="section-label">No-Dimmer Arduino Guide</div>
+      <h1>MK85 Motorized Helmet <em>Wiring and Code</em></h1>
+      <p class="lead">This is the simple version used for the YouTube build: two servos for the faceplate, LED eyes on one output, one trigger button, and a 4-cell battery holder. No dimmer. No extra sound board. Just enough electronics to make the helmet move.</p>
+
+      <div class="quick-grid">
+        <div class="quick-card"><div class="k">Board</div><div class="v">Nano Every</div><div class="n">Nano clones can work too</div></div>
+        <div class="quick-card"><div class="k">Servos</div><div class="v">D9 / D10</div><div class="n">Head and face servos</div></div>
+        <div class="quick-card"><div class="k">Eyes</div><div class="v">D6</div><div class="n">On when closed</div></div>
+        <div class="quick-card"><div class="k">Trigger</div><div class="v">D2 to GND</div><div class="n">Momentary button</div></div>
+      </div>
+    </div>
+  </div>
+
+  <section>
+    <div class="container layout">
+      <main>
+        <div class="prose">
+          <p>This page is for the no-dimmer MK85 helmet wiring shown in the video. It is intentionally basic: press the trigger and the faceplate opens, press it again and the faceplate closes. The eyes turn on when the helmet is closed and turn off when it opens.</p>
+          <p>The original bench setup used an Arduino Nano Every, two MG90S style servos, LED eyes, and a 4x AA or AAA battery holder. The code below is the exact simple sketch to copy into Arduino IDE.</p>
+        </div>
+
+        <div class="callout">
+          <p><strong>Important:</strong> do not power the servos from the Arduino 5V pin. The servo red wires should be powered from the battery positive rail. The Arduino, servos, button, and LEDs must all share ground.</p>
+        </div>
+
+        <section id="parts" style="padding: 2rem 0 0;">
+          <div class="section-label">Parts</div>
+          <h2 class="section-title">What You Need</h2>
+          <table class="parts-table">
+            <thead>
+              <tr><th>Part</th><th>What to use</th><th>Notes</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Arduino board</td><td>Arduino Nano Every</td><td class="note">A basic Nano clone may also work, but choose the matching board in Arduino IDE.</td></tr>
+              <tr><td>Servos</td><td>2x MG90S style metal gear micro servos</td><td class="note">Avoid plastic gear SG90 servos for this faceplate mechanism.</td></tr>
+              <tr><td>Eyes</td><td>LED eye panels or simple LEDs</td><td class="note">Simple LEDs need resistors. Bright panels may need a transistor or MOSFET driver.</td></tr>
+              <tr><td>Trigger</td><td>Momentary pushbutton</td><td class="note">Wires between D2 and GND. No extra resistor needed.</td></tr>
+              <tr><td>Power</td><td>4x AA or AAA battery holder</td><td class="note">AA cells last longer and handle servos better than AAA cells.</td></tr>
+              <tr><td>Wiring</td><td>Jumper wire, solder, heat shrink</td><td class="note">Label the servo wires before fitting everything inside the helmet.</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section id="wiring" style="padding: 3rem 0 0;">
+          <div class="section-label">Wiring</div>
+          <h2 class="section-title">No-Dimmer Wiring Diagram</h2>
+          <p class="section-sub">This is the cleaned-up version of the messy bench wiring. Follow the labels first, then use the diagram as a visual check.</p>
+
+          <div class="wiring-image">
+            <img src="/images/mk85-no-dimmer-wiring.png" alt="MK85 no-dimmer Arduino Nano Every wiring diagram showing D9 head servo, D10 face servo, D6 eyes, D2 trigger, VIN and GND battery power">
+          </div>
+
+          <div class="download-row">
+            <a class="btn" href="/images/mk85-no-dimmer-wiring.png" download>Download Wiring PNG</a>
+            <a class="btn" href="#code">Jump to Arduino Code</a>
+          </div>
+
+          <div class="wiring-block">
+            <h3>Exact Connections</h3>
+            <div class="wire-row"><span class="wire-from">Head servo signal</span><span class="wire-arrow">-></span><span class="wire-to">Arduino D9</span></div>
+            <div class="wire-row"><span class="wire-from">Face servo signal</span><span class="wire-arrow">-></span><span class="wire-to">Arduino D10</span></div>
+            <div class="wire-row"><span class="wire-from">Eye LEDs</span><span class="wire-arrow">-></span><span class="wire-to">Arduino D6 and GND</span></div>
+            <div class="wire-row"><span class="wire-from">Trigger button</span><span class="wire-arrow">-></span><span class="wire-to">Arduino D2 and GND</span></div>
+            <div class="wire-row"><span class="wire-from">Battery positive</span><span class="wire-arrow">-></span><span class="wire-to">Arduino VIN and both servo red wires</span></div>
+            <div class="wire-row"><span class="wire-from">Battery negative</span><span class="wire-arrow">-></span><span class="wire-to">Arduino GND, servo grounds, LED ground, button ground</span></div>
+            <div class="wire-row"><span class="wire-from">A0 / D3</span><span class="wire-arrow">-></span><span class="wire-to">Not used in this no-dimmer version</span></div>
+          </div>
+        </section>
+
+        <section id="upload" style="padding: 3rem 0 0;">
+          <div class="section-label">Upload</div>
+          <h2 class="section-title">Arduino IDE Settings</h2>
+          <div class="wiring-block">
+            <h3>Nano Every</h3>
+            <div class="wire-row"><span class="wire-from">Board</span><span class="wire-arrow">-></span><span class="wire-to">Arduino Nano Every</span></div>
+            <div class="wire-row"><span class="wire-from">Processor</span><span class="wire-arrow">-></span><span class="wire-to">ATmega4809</span></div>
+            <div class="wire-row"><span class="wire-from">Port</span><span class="wire-arrow">-></span><span class="wire-to">The COM port that appears when the board is plugged in</span></div>
+          </div>
+          <div class="tip-box">
+            <p><strong>If you are using an older Nano clone:</strong> select Arduino Nano, processor ATmega328P. If upload fails, try ATmega328P (Old Bootloader).</p>
+          </div>
+        </section>
+
+        <section id="code" style="padding: 3rem 0 0;">
+          <div class="section-label">Copy/Paste</div>
+          <h2 class="section-title">Arduino Code</h2>
+          <p class="section-sub">Paste this into a new Arduino IDE sketch and upload it to the Nano. The built-in Servo library is used, so there is no special helmet library to install.</p>
+
+          <div class="code-shell">
+            <div class="code-head">
+              <span>mk85_nano_basic.ino</span>
+              <button class="copy-btn" type="button" data-copy-target="helmet-code">Copy Code</button>
+            </div>
+<pre><code id="helmet-code">#include &lt;Servo.h&gt;
+
+// MK85 basic Nano controller:
+// - 2 servos for the faceplate
+// - LED eyes
+// - 1 pushbutton to toggle open/closed
+// - No dimmer
+
+const byte HEAD_SERVO_PIN = 9;
+const byte FACE_SERVO_PIN = 10;
+const byte EYE_LED_PIN = 6;
+const byte BUTTON_PIN = 2;
+
+// Starting angles from the MK85 servo setup.
+// Adjust these in small 1 or 2 degree steps if needed.
+const int HEAD_SERVO_OPEN_POS = 20;
+const int FACE_SERVO_OPEN_POS = 160;
+const int HEAD_SERVO_CLOSE_POS = 160;
+const int FACE_SERVO_CLOSE_POS = 20;
+
+const byte EYES_OFF = 0;
+const byte EYES_ON = 255;
+
+const int STEP_DELAY_MS = 12;
+const unsigned long DEBOUNCE_MS = 60;
+
+Servo headServo;
+Servo faceServo;
+
+bool faceplateOpen = false;
+bool lastButtonReading = HIGH;
+bool stableButtonState = HIGH;
+unsigned long lastDebounceTime = 0;
+
+void setup() {
+  pinMode(BUTTON_PIN, INPUT_PULLUP);
+  pinMode(EYE_LED_PIN, OUTPUT);
+
+  headServo.attach(HEAD_SERVO_PIN);
+  faceServo.attach(FACE_SERVO_PIN);
+
+  closeFaceplate();
+}
+
+void loop() {
+  bool reading = digitalRead(BUTTON_PIN);
+
+  if (reading != lastButtonReading) {
+    lastDebounceTime = millis();
+  }
+
+  if ((millis() - lastDebounceTime) &gt; DEBOUNCE_MS &amp;&amp; reading != stableButtonState) {
+    stableButtonState = reading;
+
+    if (stableButtonState == LOW) {
+      if (faceplateOpen) {
+        closeFaceplate();
+      } else {
+        openFaceplate();
+      }
+    }
+  }
+
+  lastButtonReading = reading;
+}
+
+void openFaceplate() {
+  moveServos(
+    HEAD_SERVO_CLOSE_POS,
+    HEAD_SERVO_OPEN_POS,
+    FACE_SERVO_CLOSE_POS,
+    FACE_SERVO_OPEN_POS
+  );
+
+  setEyes(EYES_OFF);
+  faceplateOpen = true;
+}
+
+void closeFaceplate() {
+  moveServos(
+    HEAD_SERVO_OPEN_POS,
+    HEAD_SERVO_CLOSE_POS,
+    FACE_SERVO_OPEN_POS,
+    FACE_SERVO_CLOSE_POS
+  );
+
+  setEyes(EYES_ON);
+  faceplateOpen = false;
+}
+
+void moveServos(int headStart, int headEnd, int faceStart, int faceEnd) {
+  int distance = abs(headEnd - headStart);
+
+  for (int i = 0; i &lt;= distance; i++) {
+    int headPos = map(i, 0, distance, headStart, headEnd);
+    int facePos = map(i, 0, distance, faceStart, faceEnd);
+
+    headServo.write(headPos);
+    faceServo.write(facePos);
+    delay(STEP_DELAY_MS);
+  }
+}
+
+void setEyes(byte brightness) {
+  analogWrite(EYE_LED_PIN, brightness);
+}</code></pre>
+          </div>
+        </section>
+
+        <section id="behaviour" style="padding: 3rem 0 0;">
+          <div class="section-label">What It Does</div>
+          <h2 class="section-title">Expected Behaviour</h2>
+          <ol class="steps">
+            <li>
+              <div>
+                <h3>Power on</h3>
+                <p>The servos move to the closed position and the eyes turn on.</p>
+              </div>
+            </li>
+            <li>
+              <div>
+                <h3>Press the trigger</h3>
+                <p>The faceplate opens and the eyes turn off.</p>
+              </div>
+            </li>
+            <li>
+              <div>
+                <h3>Press the trigger again</h3>
+                <p>The faceplate closes and the eyes turn back on.</p>
+              </div>
+            </li>
+          </ol>
+        </section>
+
+        <section id="tuning" style="padding: 3rem 0 0;">
+          <div class="section-label">Tuning</div>
+          <h2 class="section-title">Servo Angles</h2>
+          <div class="prose">
+            <p>Test the servos before attaching the mechanism to the faceplate. The starting angles are based on the MK85 motorization setup, but every printed helmet and servo horn position is a little different.</p>
+            <p>Change these four values in small 1 or 2 degree steps until the faceplate opens and closes cleanly:</p>
+          </div>
+          <div class="code-shell">
+<pre><code>const int HEAD_SERVO_OPEN_POS = 20;
+const int FACE_SERVO_OPEN_POS = 160;
+const int HEAD_SERVO_CLOSE_POS = 160;
+const int FACE_SERVO_CLOSE_POS = 20;</code></pre>
+          </div>
+          <div class="tip-box">
+            <p><strong>Tip:</strong> if the faceplate moves the wrong way, swap the two servo signal wires on D9 and D10 first. If the same physical servo still refuses to move after swapping, the problem is probably wiring, power, or the servo itself.</p>
+          </div>
+        </section>
+
+        <section id="troubleshooting" style="padding: 3rem 0 0;">
+          <div class="section-label">Troubleshooting</div>
+          <h2 class="section-title">Common Problems</h2>
+          <div class="wiring-block">
+            <h3>Only one servo moves</h3>
+            <div class="wire-row"><span class="wire-from">Check</span><span class="wire-arrow">-></span><span class="wire-to">Both servo signal wires are actually on D9 and D10.</span></div>
+            <div class="wire-row"><span class="wire-from">Check</span><span class="wire-arrow">-></span><span class="wire-to">Servo wire order: brown/black is GND, red is power, orange/yellow/white is signal.</span></div>
+            <div class="wire-row"><span class="wire-from">Test</span><span class="wire-arrow">-></span><span class="wire-to">Swap only the D9 and D10 signal wires. If the fault follows the pin, check the solder joint. If it follows the servo, check the servo or its power.</span></div>
+          </div>
+          <div class="wiring-block">
+            <h3>Lights flicker or the Arduino resets</h3>
+            <div class="wire-row"><span class="wire-from">Likely cause</span><span class="wire-arrow">-></span><span class="wire-to">Battery voltage is sagging when the servos move.</span></div>
+            <div class="wire-row"><span class="wire-from">Fix</span><span class="wire-arrow">-></span><span class="wire-to">Use fresh AA cells, a stronger 5V supply, or a proper buck converter. AA handles load better than AAA.</span></div>
+            <div class="wire-row"><span class="wire-from">Must have</span><span class="wire-arrow">-></span><span class="wire-to">Common ground between battery, Arduino, servos, and LEDs.</span></div>
+          </div>
+          <div class="wiring-block">
+            <h3>Upload fails</h3>
+            <div class="wire-row"><span class="wire-from">Nano Every</span><span class="wire-arrow">-></span><span class="wire-to">Select Arduino Nano Every and ATmega4809.</span></div>
+            <div class="wire-row"><span class="wire-from">Nano clone</span><span class="wire-arrow">-></span><span class="wire-to">Select Arduino Nano, ATmega328P, then try Old Bootloader if needed.</span></div>
+            <div class="wire-row"><span class="wire-from">Windows</span><span class="wire-arrow">-></span><span class="wire-to">Close Serial Monitor or Arduino IDE windows that may already be using the COM port.</span></div>
+          </div>
+        </section>
+      </main>
+
+      <aside class="side-nav">
+        <h3>On This Page</h3>
+        <a href="#parts">Parts list</a>
+        <a href="#wiring">Wiring diagram</a>
+        <a href="#upload">Upload settings</a>
+        <a href="#code">Arduino code</a>
+        <a href="#behaviour">Expected behaviour</a>
+        <a href="#tuning">Servo tuning</a>
+        <a href="#troubleshooting">Troubleshooting</a>
+      </aside>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <section style="background: var(--bg2);">
+    <div class="container">
+      <div class="section-label">Video Description</div>
+      <h2 class="section-title">Quick Text to Paste Under the YouTube Video</h2>
+      <p class="section-sub">Use this if you want a short description block that points people straight at the pins and the full guide.</p>
+      <div class="code-shell">
+<pre><code>MK85 motorized helmet wiring and Arduino code:
+https://ironbuilds.co.uk/electronics/mk85-motorized-helmet/
+
+No-dimmer version:
+D9  = Head servo
+D10 = Face servo
+D6  = Eye LEDs
+D2  = Trigger button to GND
+VIN/GND = 4x AA or AAA battery pack
+
+Do not power servos from the Arduino 5V pin. All grounds must connect together.</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a href="/" class="nav-logo">IRON<span>BUILDS</span></a>
+        <p>A full 3D printed Iron Man suit build log. Raw prints, electronics guides, and Arduino tutorials for beginners.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Build</h4>
+        <a href="/helmet/">MK85 Helmet Guide</a>
+        <a href="/build-log/">Build Log</a>
+        <a href="/#build">The Suit So Far</a>
+      </div>
+      <div class="footer-links">
+        <h4>Guides</h4>
+        <a href="/electronics/">Electronics Guide</a>
+        <a href="/electronics/mk85-motorized-helmet/">Motorized Helmet Code</a>
+        <a href="/#faq">FAQ</a>
+      </div>
+      <div class="footer-links">
+        <h4>Follow</h4>
+        <a href="https://www.youtube.com/@EngineeringChaosDIY" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://www.reddit.com/user/Powerful_Maize8399" target="_blank" rel="noopener">Reddit</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 IronBuilds.co.uk - This site contains affiliate links. If you buy via these links I may earn a small commission at no extra cost to you. IronBuilds is an independent fan project and is not affiliated with Marvel, Disney, or any rights holders.</p>
+    </div>
+  </footer>
+
+  <script>
+    document.querySelectorAll('[data-copy-target]').forEach((button) => {
+      button.addEventListener('click', async () => {
+        const target = document.getElementById(button.dataset.copyTarget);
+        if (!target) return;
+        await navigator.clipboard.writeText(target.innerText);
+        const original = button.innerText;
+        button.innerText = 'Copied';
+        setTimeout(() => { button.innerText = original; }, 1400);
+      });
+    });
+  </script>
+</body>
+</html>
