@@ -11,8 +11,8 @@
   </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>IronBuilds | 3D Printing a Full Iron Man Suit — Build Log & Electronics Guide</title>
-  <meta name="description" content="I 3D printed an Iron Man MK85 helmet. Now I have to build the whole suit. Follow the full build log — raw prints, beginner electronics guides, Arduino tutorials, and everything in between.">
+  <title>IronBuilds | 3D Printing a Full Iron Man Suit</title>
+  <meta name="description" content="Follow the EngineeringChaosDIY Iron Man MK85 suit build: 3D printing, Arduino wiring, LED eyes, servos, parts lists, videos, and build logs.">
   <meta property="og:title" content="IronBuilds | 3D Printing a Full Iron Man Suit">
   <meta property="og:description" content="Full MK85 Iron Man suit build log. Beginner electronics guides, LED wiring, Arduino tutorials, and a part-by-part breakdown of how it's done.">
   <meta property="og:type" content="website">
@@ -130,6 +130,12 @@
       max-width: 600px; margin: 0 auto 2.5rem;
     }
     .hero-ctas { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .channel-strip {
+      display: inline-flex; flex-wrap: wrap; justify-content: center; align-items: center;
+      gap: 0.55rem; margin-top: 1.25rem; color: var(--muted); font-size: 0.9rem;
+    }
+    .channel-strip strong { color: var(--text); }
+    .channel-strip a { font-weight: 700; }
     .btn {
       display: inline-block; padding: 0.75rem 1.8rem;
       border-radius: 3px; font-weight: 600; font-size: 0.95rem;
@@ -210,10 +216,15 @@
       border-bottom: 1px solid var(--border);
       position: relative; overflow: hidden;
     }
-    .card-img-placeholder {
-      font-family: 'Rajdhani', sans-serif;
-      font-size: 1rem; color: var(--muted);
-      letter-spacing: 0.1em; text-transform: uppercase;
+    .card-img img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      filter: saturate(0.95) contrast(1.08);
+    }
+    .card-img::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(10,10,18,0.55), transparent 55%);
+      pointer-events: none;
     }
     /* Placeholder glows */
     .card-img.helmet-img { background: radial-gradient(circle at 50% 60%, rgba(192,57,43,0.2), var(--bg3) 70%); }
@@ -269,6 +280,11 @@
       transition: all 0.2s;
     }
     .elec-parts a:hover { background: rgba(201,162,39,0.1); color: var(--gold-light); }
+    .part-note {
+      font-size: 0.75rem; padding: 0.2rem 0.6rem;
+      border: 1px solid var(--border); border-radius: 2px; color: var(--muted);
+      white-space: nowrap;
+    }
 
     /* ── ARDUINO ── */
     .arduino-section {
@@ -346,6 +362,7 @@
       background: radial-gradient(circle at 50% 50%, rgba(192,57,43,0.08), var(--bg3) 70%);
     }
     .video-placeholder span { font-size: 0.85rem; letter-spacing: 0.05em; }
+    .video-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-top: 1.5rem; }
     .play-icon {
       width: 56px; height: 56px; border-radius: 50%;
       background: rgba(192,57,43,0.2); border: 2px solid rgba(192,57,43,0.4);
@@ -413,6 +430,7 @@
     /* ── RESPONSIVE ── */
     @media(max-width: 600px) {
       .nav-links { display: none; }
+      .channel-strip { display: flex; }
       .log-card  { grid-template-columns: 1fr; gap: 0.5rem; }
       .log-date  { font-size: 0.75rem; }
     }
@@ -427,6 +445,19 @@
     "url": "https://ironbuilds.co.uk/",
     "description": "Full 3D printed Iron Man suit build log with beginner electronics guides and Arduino tutorials.",
     "author": { "@type": "Person", "name": "Jim" }
+  }
+  </script>
+
+  <!-- Schema: Featured Video -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoObject",
+    "name": "I 3D Printed an Iron Man MK85 Helmet... Now I Have to Build the Whole Suit",
+    "description": "The first long-form EngineeringChaosDIY video for the IronBuilds MK85 suit project.",
+    "thumbnailUrl": "https://img.youtube.com/vi/rNQiCLwh48g/hqdefault.jpg",
+    "embedUrl": "https://www.youtube.com/embed/rNQiCLwh48g",
+    "url": "https://www.youtube.com/watch?v=rNQiCLwh48g"
   }
   </script>
 
@@ -501,7 +532,7 @@
       <a href="/helmet/">Helmet</a>
       <a href="/electronics/">Electronics</a>
       <a href="/build-log/">Build Log</a>
-      <a href="#videos">Videos</a>
+      <a href="/videos/">Videos</a>
       <a href="https://www.youtube.com/@EngineeringChaosDIY" target="_blank" rel="noopener">YouTube</a>
     </div>
   </nav>
@@ -511,10 +542,16 @@
   <section class="hero">
     <div class="hero-tag">🔴 Live Build — MK85 Iron Man Suit</div>
     <h1>I <em>3D Printed</em> an Iron Man Helmet.<br>Now I Have to Build the Whole Suit.</h1>
-    <p>Raw prints, beginner-friendly electronics, a bit of Arduino where it counts — follow the full build from scratch.</p>
+    <p>Raw prints, beginner-friendly electronics, a bit of Arduino where it counts — the IronBuilds suit project from EngineeringChaosDIY.</p>
     <div class="hero-ctas">
-      <a href="#electronics" class="btn btn-primary">Electronics Guide</a>
-      <a href="#log" class="btn btn-outline">Build Log</a>
+      <a href="https://www.youtube.com/@EngineeringChaosDIY" target="_blank" rel="noopener" class="btn btn-primary">Watch on YouTube</a>
+      <a href="/electronics/mk85-motorized-helmet/" class="btn btn-outline">Get Wiring + Code</a>
+    </div>
+    <div class="channel-strip">
+      <span><strong>Start here:</strong></span>
+      <a href="/videos/">all videos</a>
+      <span>or</span>
+      <a href="#log">latest build notes</a>
     </div>
 
     <!-- Progress Tracker -->
@@ -560,8 +597,7 @@
         <!-- Helmet -->
         <div class="build-card">
           <div class="card-img helmet-img">
-            <!-- TODO: Replace with: <img src="images/helmet.jpg" alt="3D Printed Iron Man MK85 Helmet"> -->
-            <span class="card-img-placeholder">📸 Helmet Photo</span>
+            <img src="https://img.youtube.com/vi/rNQiCLwh48g/hqdefault.jpg" alt="YouTube thumbnail for the 3D printed Iron Man MK85 helmet build">
             <span class="card-status status-done">Complete</span>
           </div>
           <div class="card-body">
@@ -580,8 +616,7 @@
         <!-- Glove -->
         <div class="build-card">
           <div class="card-img glove-img">
-            <!-- TODO: Replace with: <img src="images/glove.jpg" alt="3D Printed Iron Man Repulsor Glove"> -->
-            <span class="card-img-placeholder">📸 Glove Photo</span>
+            <img src="https://img.youtube.com/vi/ahINeT60rTU/hqdefault.jpg" alt="YouTube thumbnail for an Iron Man suit part build update">
             <span class="card-status status-done">Complete</span>
           </div>
           <div class="card-body">
@@ -599,8 +634,7 @@
         <!-- Chest -->
         <div class="build-card">
           <div class="card-img chest-img">
-            <!-- TODO: Replace with: <img src="images/chest.jpg" alt="3D Printed Iron Man Chest Piece"> -->
-            <span class="card-img-placeholder">📸 Chest In Progress</span>
+            <img src="/images/mk85-no-dimmer-wiring.png" alt="IronBuilds MK85 electronics wiring diagram preview">
             <span class="card-status status-wip">Printing</span>
           </div>
           <div class="card-body">
@@ -639,20 +673,19 @@
           <ul class="elec-parts">
             <li>
               <span>Pre-made LED eye modules</span>
-              <!-- TODO: Replace # with Amazon affiliate link -->
-              <a href="#">Buy →</a>
+              <a href="https://link.amazon/B0b3gCfxC" target="_blank" rel="sponsored noopener">Buy →</a>
             </li>
             <li>
               <span>WS2812B LED strips (Arduino)</span>
-              <a href="https://amzn.to/4bN1XKa" target="_blank" rel="noopener">Buy →</a>
+              <a href="https://amzn.to/4bN1XKa" target="_blank" rel="sponsored noopener">Buy →</a>
             </li>
             <li>
               <span>18650 battery + holder</span>
-              <a href="https://amzn.to/4t6O4xq" target="_blank" rel="noopener">Buy →</a>
+              <a href="https://amzn.to/4t6O4xq" target="_blank" rel="sponsored noopener">Buy →</a>
             </li>
             <li>
               <span>Mini USB charge board</span>
-              <a href="https://amzn.to/4t6O4xq" target="_blank" rel="noopener">Buy →</a>
+              <a href="https://amzn.to/4t6O4xq" target="_blank" rel="sponsored noopener">Buy →</a>
             </li>
           </ul>
         </div>
@@ -665,19 +698,19 @@
           <ul class="elec-parts">
             <li>
               <span>3W High-power white/blue LED</span>
-              <a href="#">Buy →</a>
+              <span class="part-note">Link coming soon</span>
             </li>
             <li>
               <span>Push button (mini tactile)</span>
-              <a href="#">Buy →</a>
+              <a href="https://link.amazon/B0fhZetes" target="_blank" rel="sponsored noopener">Buy →</a>
             </li>
             <li>
               <span>Small LiPo battery + charger</span>
-              <a href="#">Buy →</a>
+              <span class="part-note">Link coming soon</span>
             </li>
             <li>
               <span>LED driver module</span>
-              <a href="#">Buy →</a>
+              <span class="part-note">Link coming soon</span>
             </li>
           </ul>
         </div>
@@ -690,19 +723,19 @@
           <ul class="elec-parts">
             <li>
               <span>WS2812B LED ring (12 or 16 LED)</span>
-              <a href="https://amzn.to/4bx8F8h" target="_blank" rel="noopener">Buy →</a>
+              <a href="https://amzn.to/4bx8F8h" target="_blank" rel="sponsored noopener">Buy →</a>
             </li>
             <li>
               <span>Arduino Nano</span>
-              <a href="https://amzn.to/4bF8s22" target="_blank" rel="noopener">Buy →</a>
+              <a href="https://amzn.to/4bF8s22" target="_blank" rel="sponsored noopener">Buy →</a>
             </li>
             <li>
               <span>Diffuser disc (frosted acrylic)</span>
-              <a href="#">Buy →</a>
+              <span class="part-note">Link coming soon</span>
             </li>
             <li>
               <span>Power bank (USB, 5V)</span>
-              <a href="#">Buy →</a>
+              <span class="part-note">Link coming soon</span>
             </li>
           </ul>
         </div>
@@ -719,7 +752,7 @@
           <div style="font-family: 'Rajdhani', sans-serif; font-size: 1.1rem; color: var(--gold-light); font-weight: 600; margin-bottom: 0.3rem;">Complete Beginner Electronics Starter Kit</div>
           <div style="font-size: 0.88rem; color: var(--muted);">Everything you need to light up the helmet, glove, and arc reactor. No soldering required for the basic setup.</div>
         </div>
-        <a href="https://amzn.to/47kl78K" target="_blank" rel="noopener" class="btn btn-outline" style="white-space: nowrap;">View on Amazon →</a>
+        <a href="https://amzn.to/47kl78K" target="_blank" rel="sponsored noopener" class="btn btn-outline" style="white-space: nowrap;">View on Amazon →</a>
       </div>
     </div>
   </section>
@@ -869,6 +902,7 @@ CRGB leds[NUM_LEDS];
           title="I 3D Printed an Iron Man MK85 Helmet.....Now I Have to Build the Whole Suit"
           frameborder="0"
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          loading="lazy"
           allowfullscreen>
         </iframe>
       </div>
@@ -883,6 +917,7 @@ CRGB leds[NUM_LEDS];
             title="I 3D Printed Iron Man's Helmet.....Then Turned Off the Lights"
             frameborder="0"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            loading="lazy"
             allowfullscreen>
           </iframe>
         </div>
@@ -893,6 +928,7 @@ CRGB leds[NUM_LEDS];
             title="I'm 3D Printing a Full Iron Man Suit"
             frameborder="0"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            loading="lazy"
             allowfullscreen>
           </iframe>
         </div>
@@ -903,15 +939,17 @@ CRGB leds[NUM_LEDS];
             title="One Part Closer to Being Iron Man"
             frameborder="0"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            loading="lazy"
             allowfullscreen>
           </iframe>
         </div>
 
       </div>
 
-      <p style="margin-top: 1.5rem; font-size: 0.88rem; color: var(--muted); text-align: center;">
-        More on <a href="https://www.youtube.com/@EngineeringChaosDIY" target="_blank" rel="noopener">YouTube @EngineeringChaosDIY →</a>
-      </p>
+      <div class="video-actions">
+        <a href="/videos/" class="btn btn-outline">Open Video Hub</a>
+        <a href="https://www.youtube.com/@EngineeringChaosDIY" target="_blank" rel="noopener" class="btn btn-primary">Subscribe on YouTube</a>
+      </div>
     </div>
   </section>
 
@@ -957,23 +995,22 @@ CRGB leds[NUM_LEDS];
     <div class="footer-inner">
       <div class="footer-brand">
         <span class="nav-logo">IRON<span style="color: var(--red-bright);">BUILDS</span></span>
-        <p>A full 3D printed Iron Man suit build log. Raw prints, electronics guides, and Arduino tutorials for beginners.</p>
+        <p>The Iron Man suit project from EngineeringChaosDIY: raw prints, electronics guides, Arduino code, and build videos.</p>
       </div>
       <div class="footer-links">
         <h4>Build</h4>
         <a href="/helmet/">MK85 Helmet Guide</a>
         <a href="/build-log/">Build Log</a>
-        <a href="#videos">Videos</a>
+        <a href="/videos/">Videos</a>
       </div>
       <div class="footer-links">
         <h4>Guides</h4>
         <a href="/electronics/">Electronics Guide</a>
-        <a href="#arduino">Arduino Projects</a>
+        <a href="/electronics/mk85-motorized-helmet/">Motorized Helmet Code</a>
         <a href="#faq">FAQ</a>
       </div>
       <div class="footer-links">
         <h4>Follow</h4>
-        <!-- TODO: Replace with actual links -->
         <a href="https://www.youtube.com/@EngineeringChaosDIY" target="_blank" rel="noopener">YouTube</a>
         <a href="https://www.reddit.com/user/Powerful_Maize8399" target="_blank" rel="noopener">Reddit</a>
       </div>

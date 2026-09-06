@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-QCY44TYZC6"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-QCY44TYZC6');
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IronBuilds Videos | EngineeringChaosDIY Iron Man Suit Build</title>
+  <meta name="description" content="Watch the EngineeringChaosDIY Iron Man MK85 suit build videos, Shorts, and matching IronBuilds resource pages for wiring, Arduino code, parts, and build notes.">
+  <meta property="og:title" content="IronBuilds Videos | EngineeringChaosDIY Iron Man Suit Build">
+  <meta property="og:description" content="The video hub for the IronBuilds MK85 suit project: long-form builds, Shorts, wiring guides, Arduino code, and parts lists.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ironbuilds.co.uk/videos/">
+  <meta property="og:image" content="https://ironbuilds.co.uk/images/og-hero.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://ironbuilds.co.uk/videos/">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg:#0a0a12; --bg2:#10101c; --bg3:#16162a; --border:#1e1e38;
+      --red:#c0392b; --red-bright:#e74c3c; --gold:#c9a227; --gold-light:#f0c040;
+      --text:#dde0f0; --muted:#7070a0;
+    }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; font-size: 16px; line-height: 1.7; }
+    h1,h2,h3,h4 { font-family: 'Rajdhani', sans-serif; letter-spacing: 0.03em; }
+    a { color: var(--gold); text-decoration: none; }
+    a:hover { color: var(--gold-light); }
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(10,10,18,0.95); backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 2rem; display: flex; align-items: center; justify-content: space-between; height: 60px;
+    }
+    .nav-logo { font-family: 'Rajdhani', sans-serif; font-size: 1.5rem; font-weight: 700; color: var(--gold-light); letter-spacing: 0.08em; }
+    .nav-logo span { color: var(--red-bright); }
+    .nav-links { display: flex; gap: 2rem; }
+    .nav-links a { color: var(--muted); font-size: 0.9rem; font-weight: 500; transition: color 0.2s; }
+    .nav-links a:hover, .nav-links a.active { color: var(--text); }
+    .hero {
+      padding: 4.5rem 2rem 3.5rem;
+      text-align: center;
+      background: radial-gradient(ellipse 70% 55% at 50% 0%, rgba(192,57,43,0.14) 0%, transparent 72%);
+      border-bottom: 1px solid var(--border);
+    }
+    .container { max-width: 1100px; margin: 0 auto; }
+    .section-label { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: var(--red-bright); margin-bottom: 0.5rem; }
+    h1 { font-size: clamp(2rem, 4.5vw, 3.4rem); line-height: 1.1; color: #fff; margin-bottom: 1rem; }
+    h1 em { color: var(--gold-light); font-style: normal; }
+    .lead { color: var(--muted); max-width: 720px; margin: 0 auto 1.75rem; font-size: 1.05rem; }
+    .btn-row { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .btn { display: inline-block; padding: 0.75rem 1.6rem; border-radius: 3px; font-weight: 700; font-size: 0.92rem; border: 1px solid var(--gold); color: var(--gold); }
+    .btn:hover { background: rgba(201,162,39,0.1); color: var(--gold-light); }
+    .btn-primary { background: var(--red); border-color: var(--red); color: #fff; }
+    .btn-primary:hover { background: var(--red-bright); color: #fff; }
+    section { padding: 4rem 2rem; }
+    .section-title { font-size: clamp(1.6rem, 3.5vw, 2.5rem); color: #fff; margin-bottom: 0.75rem; }
+    .section-sub { color: var(--muted); max-width: 720px; margin-bottom: 2rem; }
+    .feature-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(280px, 0.8fr); gap: 2rem; align-items: start; }
+    .video-wrap { border-radius: 8px; overflow: hidden; border: 1px solid var(--border); aspect-ratio: 16/9; background: var(--bg3); }
+    iframe { width: 100%; height: 100%; border: none; display: block; }
+    .resource-card, .video-card {
+      background: var(--bg2); border: 1px solid var(--border); border-radius: 6px; padding: 1.5rem;
+    }
+    .resource-card h3, .video-card h3 { color: #fff; font-size: 1.25rem; margin-bottom: 0.5rem; }
+    .resource-card p, .video-card p { color: var(--muted); font-size: 0.92rem; margin-bottom: 1rem; }
+    .resource-links { display: grid; gap: 0.65rem; margin-top: 1rem; }
+    .resource-links a { display: block; padding: 0.65rem 0.75rem; border: 1px solid var(--border); border-radius: 3px; color: var(--text); font-size: 0.88rem; font-weight: 700; }
+    .resource-links a:hover { border-color: var(--gold); color: var(--gold-light); }
+    .shorts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1.25rem; }
+    .short-embed { aspect-ratio: 9/16; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; background: var(--bg3); margin-bottom: 0.9rem; }
+    .divider { border: none; border-top: 1px solid var(--border); margin: 0; }
+    footer { background: var(--bg2); border-top: 1px solid var(--border); padding: 3rem 2rem 2rem; }
+    .footer-inner { max-width: 1100px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 2rem; justify-content: space-between; align-items: start; }
+    .footer-brand .nav-logo { font-size: 1.3rem; display: block; margin-bottom: 0.5rem; }
+    .footer-brand p { font-size: 0.85rem; color: var(--muted); max-width: 280px; }
+    .footer-links h4 { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.75rem; }
+    .footer-links a { display: block; font-size: 0.88rem; color: var(--muted); margin-bottom: 0.4rem; }
+    .footer-links a:hover { color: var(--text); }
+    .footer-bottom { max-width: 1100px; margin: 2rem auto 0; padding-top: 1.5rem; border-top: 1px solid var(--border); font-size: 0.78rem; color: var(--muted); }
+    @media(max-width:800px) { .feature-grid { grid-template-columns: 1fr; } .nav-links { display: none; } }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "IronBuilds Videos",
+    "description": "EngineeringChaosDIY Iron Man MK85 suit build videos with matching guides, wiring diagrams, Arduino code, and build notes.",
+    "url": "https://ironbuilds.co.uk/videos/",
+    "isPartOf": { "@type": "WebSite", "name": "IronBuilds", "url": "https://ironbuilds.co.uk/" },
+    "about": { "@type": "Thing", "name": "3D printed Iron Man suit build" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoObject",
+    "name": "I 3D Printed an Iron Man MK85 Helmet... Now I Have to Build the Whole Suit",
+    "description": "The first long-form EngineeringChaosDIY video for the IronBuilds MK85 suit project.",
+    "thumbnailUrl": "https://img.youtube.com/vi/rNQiCLwh48g/hqdefault.jpg",
+    "embedUrl": "https://www.youtube.com/embed/rNQiCLwh48g",
+    "url": "https://www.youtube.com/watch?v=rNQiCLwh48g"
+  }
+  </script>
+</head>
+<body>
+  <nav>
+    <a href="/" class="nav-logo">IRON<span>BUILDS</span></a>
+    <div class="nav-links">
+      <a href="/helmet/">Helmet</a>
+      <a href="/electronics/">Electronics</a>
+      <a href="/build-log/">Build Log</a>
+      <a href="/videos/" class="active">Videos</a>
+      <a href="https://www.youtube.com/@EngineeringChaosDIY" target="_blank" rel="noopener">YouTube</a>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="section-label">EngineeringChaosDIY Video Hub</div>
+    <h1>Watch the <em>IronBuilds</em> Suit Come Together</h1>
+    <p class="lead">Every video has a job: show the build, share the mistake, then point back to the notes, wiring, code, or parts list that makes it useful.</p>
+    <div class="btn-row">
+      <a href="https://www.youtube.com/@EngineeringChaosDIY" target="_blank" rel="noopener" class="btn btn-primary">Subscribe on YouTube</a>
+      <a href="/electronics/mk85-motorized-helmet/" class="btn">Helmet Wiring + Code</a>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="section-label">Start Here</div>
+      <h2 class="section-title">Main Build Video</h2>
+      <p class="section-sub">This is the video that turns the helmet into the full-suit project. Watch it first, then use the resource links beside it when you want the practical details.</p>
+      <div class="feature-grid">
+        <div class="video-wrap">
+          <iframe src="https://www.youtube.com/embed/rNQiCLwh48g" title="I 3D Printed an Iron Man MK85 Helmet... Now I Have to Build the Whole Suit" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+        <aside class="resource-card">
+          <h3>Resources From the Build</h3>
+          <p>Use these when a viewer needs more than the video can hold: print settings, wiring diagrams, Arduino code, and the build log.</p>
+          <div class="resource-links">
+            <a href="/helmet/">MK85 Helmet Print Guide</a>
+            <a href="/electronics/mk85-motorized-helmet/">Motorized Helmet Wiring + Code</a>
+            <a href="/electronics/">Suit Electronics Guide</a>
+            <a href="/build-log/">Full Build Log</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <section style="background: var(--bg2);">
+    <div class="container">
+      <div class="section-label">Shorts</div>
+      <h2 class="section-title">Quick Payoff Clips</h2>
+      <p class="section-sub">Shorts are the fast hook. The site is where people land when they want to copy the setup, find the parts, or follow the next build.</p>
+      <div class="shorts-grid">
+        <article class="video-card">
+          <div class="short-embed">
+            <iframe src="https://www.youtube.com/embed/tW9_5mwElo4" title="I 3D Printed Iron Man's Helmet Then Turned Off the Lights" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          </div>
+          <h3>Helmet Eyes On</h3>
+          <p>The clean visual payoff: printed helmet, lights off, eyes glowing.</p>
+          <a href="/helmet/">Read the helmet guide →</a>
+        </article>
+        <article class="video-card">
+          <div class="short-embed">
+            <iframe src="https://www.youtube.com/embed/P8juLxVzosg" title="I'm 3D Printing a Full Iron Man Suit" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          </div>
+          <h3>Full Suit Begins</h3>
+          <p>The project promise in one clip: one helmet has become the whole MK85 suit.</p>
+          <a href="/build-log/">Follow the build log →</a>
+        </article>
+        <article class="video-card">
+          <div class="short-embed">
+            <iframe src="https://www.youtube.com/embed/ahINeT60rTU" title="One Part Closer to Being Iron Man" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          </div>
+          <h3>One Part Closer</h3>
+          <p>A quick progress beat for the next printed suit part.</p>
+          <a href="/electronics/">See the electronics plan →</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <section>
+    <div class="container">
+      <div class="section-label">For Viewers</div>
+      <h2 class="section-title">Need the Code From the Video?</h2>
+      <p class="section-sub">The no-dimmer MK85 motorized helmet guide is the page to link in descriptions and comments: it has the exact pins, Arduino sketch, parts, wiring diagram, and troubleshooting notes.</p>
+      <div class="btn-row" style="justify-content:flex-start;">
+        <a href="/electronics/mk85-motorized-helmet/" class="btn btn-primary">Open Helmet Code Guide</a>
+        <a href="/electronics/" class="btn">Browse Electronics Guides</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a href="/" class="nav-logo">IRON<span style="color:var(--red-bright)">BUILDS</span></a>
+        <p>The Iron Man suit project from EngineeringChaosDIY: raw prints, electronics guides, Arduino code, and build videos.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Build</h4>
+        <a href="/helmet/">MK85 Helmet Guide</a>
+        <a href="/build-log/">Build Log</a>
+        <a href="/#build">The Suit So Far</a>
+        <a href="/videos/">Videos</a>
+      </div>
+      <div class="footer-links">
+        <h4>Guides</h4>
+        <a href="/electronics/">Electronics Guide</a>
+        <a href="/electronics/mk85-motorized-helmet/">Motorized Helmet Code</a>
+        <a href="/#faq">FAQ</a>
+      </div>
+      <div class="footer-links">
+        <h4>Follow</h4>
+        <a href="https://www.youtube.com/@EngineeringChaosDIY" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://www.reddit.com/user/Powerful_Maize8399" target="_blank" rel="noopener">Reddit</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 IronBuilds.co.uk - This site contains affiliate links. If you buy via these links I may earn a small commission at no extra cost to you. IronBuilds is an independent fan project and is not affiliated with Marvel, Disney, or any rights holders.</p>
+    </div>
+  </footer>
+</body>
+</html>
