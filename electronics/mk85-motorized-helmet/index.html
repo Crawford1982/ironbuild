@@ -117,6 +117,9 @@
     .callout p { font-size: 0.92rem; color: var(--text); margin: 0; line-height: 1.7; }
     .tip-box { background: rgba(201,162,39,0.07); border: 1px solid rgba(201,162,39,0.2); border-left: 3px solid var(--gold); border-radius: 4px; padding: 1.25rem 1.5rem; margin: 1.5rem 0; }
     .tip-box p { font-size: 0.92rem; color: var(--text); margin: 0; line-height: 1.7; }
+    .parts-links { display: flex; flex-wrap: wrap; gap: 0.7rem; margin: 1.5rem 0; }
+    .parts-links a { border: 1px solid var(--border); border-radius: 3px; color: var(--text); background: var(--bg2); padding: 0.55rem 0.8rem; font-size: 0.84rem; font-weight: 700; }
+    .parts-links a:hover { border-color: var(--gold); color: var(--gold-light); }
 
     .code-shell { background: var(--bg3); border: 1px solid var(--border); border-radius: 6px; overflow: hidden; margin: 1.5rem 0; }
     .code-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.8rem 1rem; border-bottom: 1px solid var(--border); background: rgba(255,255,255,0.03); }
@@ -210,11 +213,11 @@
       <main>
         <div class="prose">
           <p>This page is for the no-dimmer MK85 helmet wiring shown in the video. It is intentionally basic: press the trigger and the faceplate opens, press it again and the faceplate closes. The eyes turn on when the helmet is closed and turn off when it opens.</p>
-          <p>The original bench setup used an Arduino Nano Every, two MG90S style servos, LED eyes, and a 4x AA or AAA battery holder. The code below is the exact simple sketch to copy into Arduino IDE.</p>
+          <p>The original bench setup used an <a href="https://link.amazon/B076Ik7Vy" target="_blank" rel="sponsored noopener">Arduino Nano Every or Nano-compatible board</a>, two <a href="https://link.amazon/B08xSKo1W" target="_blank" rel="sponsored noopener">MG90S style metal gear servos</a>, <a href="https://link.amazon/B0b3gCfxC" target="_blank" rel="sponsored noopener">LED eye panels</a>, and a <a href="https://link.amazon/B09ZKQju1" target="_blank" rel="sponsored noopener">4x AA battery holder</a>. The code below is the exact simple sketch to copy into Arduino IDE.</p>
         </div>
 
         <div class="callout">
-          <p><strong>Important:</strong> do not power the servos from the Arduino 5V pin. The servo red wires should be powered from the battery positive rail. The Arduino, servos, button, and LEDs must all share ground.</p>
+          <p><strong>Important:</strong> do not power the servos from the Arduino 5V pin. The <a href="https://link.amazon/B08xSKo1W" target="_blank" rel="sponsored noopener">servo</a> red wires should be powered from the battery positive rail. The Arduino, servos, button, and LEDs must all share ground.</p>
         </div>
 
         <section id="parts" style="padding: 2rem 0 0;">
@@ -234,6 +237,15 @@
               <tr><td>Heat shrink</td><td>Assorted heat shrink tubing</td><td class="note">Use it to protect solder joints and stop shorts inside the helmet.</td><td class="note"><a href="https://link.amazon/B0cajccCf" target="_blank" rel="sponsored noopener">Buy on Amazon</a></td></tr>
             </tbody>
           </table>
+
+          <div class="parts-links" aria-label="Quick Amazon parts links">
+            <a href="https://link.amazon/B076Ik7Vy" target="_blank" rel="sponsored noopener">Arduino Nano</a>
+            <a href="https://link.amazon/B08xSKo1W" target="_blank" rel="sponsored noopener">MG90S servos</a>
+            <a href="https://link.amazon/B0b3gCfxC" target="_blank" rel="sponsored noopener">LED eye panels</a>
+            <a href="https://link.amazon/B0fhZetes" target="_blank" rel="sponsored noopener">Pushbutton</a>
+            <a href="https://link.amazon/B09ZKQju1" target="_blank" rel="sponsored noopener">AA battery holder</a>
+            <a href="https://link.amazon/B0cajccCf" target="_blank" rel="sponsored noopener">Heat shrink</a>
+          </div>
         </section>
 
         <section id="wiring" style="padding: 3rem 0 0;">
@@ -267,12 +279,12 @@
           <h2 class="section-title">Arduino IDE Settings</h2>
           <div class="wiring-block">
             <h3>Nano Every</h3>
-            <div class="wire-row"><span class="wire-from">Board</span><span class="wire-arrow">-></span><span class="wire-to">Arduino Nano Every</span></div>
+            <div class="wire-row"><span class="wire-from">Board</span><span class="wire-arrow">-></span><span class="wire-to"><a href="https://link.amazon/B076Ik7Vy" target="_blank" rel="sponsored noopener">Arduino Nano Every</a></span></div>
             <div class="wire-row"><span class="wire-from">Processor</span><span class="wire-arrow">-></span><span class="wire-to">ATmega4809</span></div>
             <div class="wire-row"><span class="wire-from">Port</span><span class="wire-arrow">-></span><span class="wire-to">The COM port that appears when the board is plugged in</span></div>
           </div>
           <div class="tip-box">
-            <p><strong>If you are using an older Nano clone:</strong> select Arduino Nano, processor ATmega328P. If upload fails, try ATmega328P (Old Bootloader).</p>
+            <p><strong>If you are using an older Nano clone:</strong> select <a href="https://link.amazon/B076Ik7Vy" target="_blank" rel="sponsored noopener">Arduino Nano</a>, processor ATmega328P. If upload fails, try ATmega328P (Old Bootloader).</p>
           </div>
         </section>
 
@@ -424,7 +436,7 @@ void setEyes(byte brightness) {
           <div class="section-label">Tuning</div>
           <h2 class="section-title">Servo Angles</h2>
           <div class="prose">
-            <p>Test the servos before attaching the mechanism to the faceplate. The starting angles are based on the MK85 motorization setup, but every printed helmet and servo horn position is a little different.</p>
+            <p>Test the <a href="https://link.amazon/B08xSKo1W" target="_blank" rel="sponsored noopener">servos</a> before attaching the mechanism to the faceplate. The starting angles are based on the MK85 motorization setup, but every printed helmet and servo horn position is a little different.</p>
             <p>Change these four values in small 1 or 2 degree steps until the faceplate opens and closes cleanly:</p>
           </div>
           <div class="code-shell">
@@ -450,7 +462,7 @@ const int FACE_SERVO_CLOSE_POS = 20;</code></pre>
           <div class="wiring-block">
             <h3>Lights flicker or the Arduino resets</h3>
             <div class="wire-row"><span class="wire-from">Likely cause</span><span class="wire-arrow">-></span><span class="wire-to">Battery voltage is sagging when the servos move.</span></div>
-            <div class="wire-row"><span class="wire-from">Fix</span><span class="wire-arrow">-></span><span class="wire-to">Use fresh AA cells, a stronger 5V supply, or a proper buck converter. AA handles load better than AAA.</span></div>
+            <div class="wire-row"><span class="wire-from">Fix</span><span class="wire-arrow">-></span><span class="wire-to">Use fresh AA cells in a <a href="https://link.amazon/B09ZKQju1" target="_blank" rel="sponsored noopener">4x AA battery holder</a>, a stronger 5V supply, or a proper buck converter. AA handles load better than AAA.</span></div>
             <div class="wire-row"><span class="wire-from">Must have</span><span class="wire-arrow">-></span><span class="wire-to">Common ground between battery, Arduino, servos, and LEDs.</span></div>
           </div>
           <div class="wiring-block">
