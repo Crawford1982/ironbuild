@@ -142,7 +142,11 @@ gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personali
     .footer-bottom { max-width: 1100px; margin: 2rem auto 0; padding-top: 1.5rem; border-top: 1px solid var(--border); font-size: 0.78rem; color: var(--muted); }
 
     @media(max-width:600px) { .nav-links { display: none; } .step-list li { grid-template-columns: 1fr; gap: 0.75rem; } }
-  </style>
+    /* phone menu */
+  @media(max-width:700px){ nav{flex-wrap:wrap;height:auto!important;row-gap:.5rem;padding-top:.6rem!important;padding-bottom:.6rem!important} .nav-links{display:flex!important;flex-wrap:wrap;gap:1rem;width:100%} .nav-links a{font-size:.85rem} }
+  /* phone layout */
+  @media(max-width:700px){ [style*="grid-template-columns: 1fr 1fr"]{grid-template-columns:1fr!important} .arduino-grid>*{min-width:0} pre{max-width:100%;overflow-x:auto} }
+</style>
 
   <script type="application/ld+json">
   {
@@ -201,7 +205,7 @@ gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personali
       <h2 class="section-title">The Full Helmet Build on Video</h2>
       <p class="section-sub">This is the video that started the whole suit project. Watch the helmet come together from raw filament, then read the guide below for the details.</p>
       <div class="video-wrap">
-        <iframe src="https://www.youtube.com/embed/rNQiCLwh48g"
+        <iframe loading="lazy" src="https://www.youtube.com/embed/rNQiCLwh48g"
           title="I 3D Printed an Iron Man Helmet — Can I Really Build the Whole Suit?"
           frameborder="0"
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
@@ -401,7 +405,7 @@ gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personali
 
       <div class="shorts-grid" style="max-width: 320px;">
         <div class="short-embed">
-          <iframe src="https://www.youtube.com/embed/tW9_5mwElo4"
+          <iframe loading="lazy" src="https://www.youtube.com/embed/tW9_5mwElo4"
             title="I 3D Printed Iron Man Helmet Eyes That ACTUALLY WORK"
             frameborder="0"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"

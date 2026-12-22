@@ -437,7 +437,11 @@ gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personali
       .log-card  { grid-template-columns: 1fr; gap: 0.5rem; }
       .log-date  { font-size: 0.75rem; }
     }
-  </style>
+    /* phone menu */
+  @media(max-width:700px){ nav{flex-wrap:wrap;height:auto!important;row-gap:.5rem;padding-top:.6rem!important;padding-bottom:.6rem!important} .nav-links{display:flex!important;flex-wrap:wrap;gap:1rem;width:100%} .nav-links a{font-size:.85rem} }
+  /* phone layout */
+  @media(max-width:700px){ [style*="grid-template-columns: 1fr 1fr"]{grid-template-columns:1fr!important} .arduino-grid>*{min-width:0} pre{max-width:100%;overflow-x:auto} }
+</style>
 
   <!-- Schema: WebSite -->
   <script type="application/ld+json">
@@ -530,7 +534,7 @@ gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personali
     <div class="progress-wrap">
       <div class="progress-header">
         <span>Suit Progress</span>
-        <strong>3 / 14 pieces</strong>
+        <strong>2 / 14 done, 1 printing</strong>
       </div>
       <div class="progress-bar">
         <div class="progress-fill"></div>
@@ -561,7 +565,7 @@ gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personali
   <section id="build">
     <div class="container">
       <div class="section-label">The Build So Far</div>
-      <h2 class="section-title">Three Pieces Down. Eleven to Go.</h2>
+      <h2 class="section-title">Two Pieces Down. The Chest Is Next.</h2>
       <p class="section-sub">Each piece gets printed raw, then electronics get added. No painting yet — just raw grey PLA doing the work right now.</p>
 
       <div class="build-grid">
@@ -786,8 +790,8 @@ CRGB leds[NUM_LEDS];
 
 <span class="code-keyword">void</span> loop() {
   brightness += step;
-  <span class="code-keyword">if</span> (brightness &gt;= <span class="code-value">255</span> || brightness &lt;= <span class="code-value">40</span>)
-    step = -step;
+  <span class="code-keyword">if</span> (brightness &gt;= <span class="code-value">255</span>) { brightness = <span class="code-value">255</span>; step = <span class="code-value">-2</span>; }
+  <span class="code-keyword">if</span> (brightness &lt;= <span class="code-value">40</span>)  { brightness = <span class="code-value">40</span>;  step = <span class="code-value">2</span>; }
 
   <span class="code-keyword">for</span> (<span class="code-keyword">int</span> i = <span class="code-value">0</span>; i &lt; NUM_LEDS; i++)
     leds[i] = CHSV(<span class="code-value">140</span>, <span class="code-value">200</span>, brightness);

@@ -155,7 +155,13 @@ gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personali
       .wire-arrow { display: none; }
       .parts-table { display: block; overflow-x: auto; }
     }
-  </style>
+    /* phone menu */
+  @media(max-width:700px){ nav{flex-wrap:wrap;height:auto!important;row-gap:.5rem;padding-top:.6rem!important;padding-bottom:.6rem!important} .nav-links{display:flex!important;flex-wrap:wrap;gap:1rem;width:100%} .nav-links a{font-size:.85rem} }
+  /* wide tables */
+  @media(max-width:700px){ table{display:block;max-width:100%;overflow-x:auto} main,section,article,div{min-width:0} .wire-row{flex-wrap:wrap} .wire-to{overflow-wrap:anywhere} }
+  /* phone layout */
+  @media(max-width:700px){ [style*="grid-template-columns: 1fr 1fr"]{grid-template-columns:1fr!important} .arduino-grid>*{min-width:0} pre{max-width:100%;overflow-x:auto} }
+</style>
 
   <script type="application/ld+json">
   {
